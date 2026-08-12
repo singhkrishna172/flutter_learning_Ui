@@ -1,0 +1,253 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const TailwindDocsApp());
+}
+
+class TailwindDocsApp extends StatelessWidget {
+  const TailwindDocsApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData.dark().copyWith(
+        scaffoldBackgroundColor: const Color(0xFF0B1120), // Dark background matching the image
+      ),
+      home: const TailwindDocsPage(),
+    );
+  }
+}
+
+class TailwindDocsPage extends StatelessWidget {
+  const TailwindDocsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+          child: Column(
+            crossAxisAlignment: CrossAlignment.start,
+            children: [
+              // 1. Top Navigation Bar
+              Row(
+                children: [
+                  const Icon(
+                    Icons.water_drop, 
+                    color: Color(0xFF38BDF8), 
+                    size: 26,
+                  ),
+                  const SizedBox(width: 8),
+                  const Text(
+                    'tailwindcss',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                      letterSpacing: -0.5,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  // Version Badge
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1E293B),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Colors.white10),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'v4.3',
+                          style: TextStyle(color: Colors.grey, fontSize: 12),
+                        ),
+                        SizedBox(width: 2),
+                        Icon(
+                          Icons.keyboard_arrow_down,
+                          color: Colors.grey,
+                          size: 16,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Spacer(), // Pushes icons to the right side
+                  IconButton(
+                    icon: const Icon(Icons.search, color: Colors.white70),
+                    onPressed: () {},
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.more_vert, color: Colors.white70),
+                    onPressed: () {},
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+
+              // 2. Breadcrumb Navigation
+              Row(
+                children: [
+                  const Icon(Icons.menu, color: Colors.grey, size: 20),
+                  const SizedBox(width: 12),
+                  const Text(
+                    'Getting Started',
+                    style: TextStyle(color: Colors.grey, fontSize: 14),
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 8.0),
+                    child: Text('>', style: TextStyle(color: Colors.grey, fontSize: 14)),
+                  ),
+                  const Text(
+                    'Using Vite',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 28),
+
+              // 3. Category Label
+              const Text(
+                'INSTALLATION',
+                style: TextStyle(
+                  color: Colors.grey,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 1.5,
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              // 4. Main Page Title
+              const Text(
+                'Get started with Tailwind\nCSS',
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  height: 1.25,
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // 5. Body Paragraphs
+              const Text(
+                'Tailwind CSS works by scanning all of your HTML files, JavaScript components, and any other templates for class names, generating the corresponding styles and then writing them to a static CSS file.',
+                style: TextStyle(
+                  color: Color(0xFF94A3B8), // Slate gray text
+                  fontSize: 15,
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                "It's fast, flexible, and reliable — with zero-runtime.",
+                style: TextStyle(
+                  color: Color(0xFF94A3B8),
+                  fontSize: 15,
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 32),
+
+              // 6. Section Subheading
+              const Text(
+                'Installation',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // 7. Horizontal Scrollable Tabs
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    _buildTab('Using Vite', isActive: true),
+                    const SizedBox(width: 20),
+                    _buildTab('Using PostCSS', isActive: false),
+                    const SizedBox(width: 20),
+                    _buildTab('Tailwind CLI', isActive: false),
+                    const SizedBox(width: 20),
+                    _buildTab('Framework Guides', isActive: false),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 4),
+              
+              // Active Tab Indicator Line
+              Container(
+                width: 75,
+                height: 2,
+                color: Colors.grey[400],
+              ),
+              const SizedBox(height: 24),
+
+              // 8. Tab Description Body
+              const Text(
+                'Installing Tailwind CSS as a Vite plugin is the most seamless way to integrate it with frameworks like Laravel, SvelteKit, React Router, Nuxt, and SolidJS.',
+                style: TextStyle(
+                  color: Color(0xFF94A3B8),
+                  fontSize: 15,
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 32),
+
+              // 9. Step Header (01 Create your project)
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.white24),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: const Text(
+                      '01',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  const Text(
+                    'Create your project',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // Helper method to build reusable tab widgets
+  Widget _buildTab(String label, {required bool isActive}) {
+    return Text(
+      label,
+      style: TextStyle(
+        color: isActive ? Colors.white : Colors.grey[400],
+        fontSize: 15,
+        fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+      ),
+    );
+  }
+}
